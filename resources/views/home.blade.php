@@ -1,17 +1,22 @@
 @extends('layouts.main_layout')
 @section('content')
-    {{-- switch --}}
-    @switch($value)
-        @case(100)
-            <p>Value 100</p>
-            @break
-        @case(200)
-            <p>Value 200</p>
-            @break
-        @case(300)
-            <p>Value 300</p>
-            @break
-        @default
-            <p>Other</p>
-    @endswitch
+    {{-- empty --}}
+    @empty($values)
+        <p>DOESNT EXIST</p>
+    @else
+        <p>EXISTS</p>
+    @endempty
+
+    {{-- isset --}}
+    @isset($value)
+        <p>VARIABLE EXISTS</p>
+    @else
+        <p>VARIABLE DOESNT EXIST</p>
+    @endisset
+
+    {{-- unless --}}
+    @unless ($value != 100)
+        <p>OK!</p>
+    @endunless
+
 @endsection
