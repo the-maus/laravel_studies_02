@@ -1,33 +1,43 @@
 @extends('layouts.main_layout')
 @section('content')
 
-{{-- continue & break --}}
-@for ($index = 0; $index < 10; $index++)
-    {{-- continue --}}
-    @if ($index == 5)
-        @continue
-    @endif
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <form action="{{ route('submit') }}" method="post">
+                @csrf
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control">
+                </div>
 
-    <p>Index: {{ $index }}</p>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
 
-    {{-- break --}}
-    @if ($index == 7)
-        @break
-    @endif
-@endfor
+                <div class="mb-3">
+                    <button class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
-{{-- loop variable --}}
-@foreach ($cities as $city)
-    <h1>{{ $city }}</h1>
-    <h3>{{ $loop->index }}</h3>
+{{-- run php inside view --}}
+@php
+    $value = 1000;
+    $value1 = '<span class="text-warning">'. $value .'</span>';
+    $name = 'Matheus';
+@endphp
 
-    @if ($loop->first)
-        <h3>First city</h3>
-    @endif
+<h3>{{ $value }}</h3>
 
-    @if ($loop->last)
-        <h3>Last city</h3>
-    @endif
-@endforeach
+{{-- "{!! !!}" renders value content as HTML --}}
+<h3>{!! $value1 !!}</h3> 
+
+<h3>{{ $value * 1000 }}</h3>
+
+<h3>$name ("{{ $name }}") variable has <span class="text-info">{{ strlen($name) }} characters</span></h3>
 
 @endsection
