@@ -19,8 +19,13 @@ class MainController extends Controller
         return view('home', $data);
     }
 
-    public function submitForm(): void 
+    public function submitForm(Request $request): void 
     {
-        echo 'form sent!';
+        $request->validate([
+            'name' => 'required',
+            'country' => 'required|min:6'
+        ]);
+
+        echo "Form submitted successfully!";
     }
 }

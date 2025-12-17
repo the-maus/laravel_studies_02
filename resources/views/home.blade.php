@@ -1,43 +1,37 @@
 @extends('layouts.main_layout')
 @section('content')
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-6">
-            <form action="{{ route('submit') }}" method="post">
-                @csrf
-                <div class="mb-3">
-                    <label class="form-label">Username</label>
-                    <input type="text" name="username" class="form-control">
-                </div>
+{{-- set at .env (APP_ENV) --}}
+@production
+    <p>Production Environment</p>
+@else
+    <p>{{ $value }}</p>
+@endproduction
 
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control">
-                </div>
+@env(['local', 'development'])
+    <p>Local environment {{ env('APP_ENV') }}</p>
+@endenv
 
-                <div class="mb-3">
-                    <button class="btn btn-primary">Login</button>
-                </div>
-            </form>
-        </div>
+{{-- form --}}
+<form action="{{ route('submit') }}" method="post">
+    @csrf
+
+    <div>
+        <input type="text" name="name">
+        @error('name')
+            <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
     </div>
-</div>
 
-{{-- run php inside view --}}
-@php
-    $value = 1000;
-    $value1 = '<span class="text-warning">'. $value .'</span>';
-    $name = 'Matheus';
-@endphp
+    <div>
+        <input type="text" name="country">
+        @error('country')
+            <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
+    </div>
 
-<h3>{{ $value }}</h3>
+    <button type="submit">Send</button>
 
-{{-- "{!! !!}" renders value content as HTML --}}
-<h3>{!! $value1 !!}</h3> 
-
-<h3>{{ $value * 1000 }}</h3>
-
-<h3>$name ("{{ $name }}") variable has <span class="text-info">{{ strlen($name) }} characters</span></h3>
+</form>
 
 @endsection
