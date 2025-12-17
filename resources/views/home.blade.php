@@ -1,29 +1,33 @@
 @extends('layouts.main_layout')
 @section('content')
-    
-{{-- for --}}
-@for($index = 0; $index < 5; $index++)
-    <h1>{{ $index }}</h1>
+
+{{-- continue & break --}}
+@for ($index = 0; $index < 10; $index++)
+    {{-- continue --}}
+    @if ($index == 5)
+        @continue
+    @endif
+
+    <p>Index: {{ $index }}</p>
+
+    {{-- break --}}
+    @if ($index == 7)
+        @break
+    @endif
 @endfor
 
-{{-- foreach --}}
+{{-- loop variable --}}
 @foreach ($cities as $city)
     <h1>{{ $city }}</h1>
+    <h3>{{ $loop->index }}</h3>
+
+    @if ($loop->first)
+        <h3>First city</h3>
+    @endif
+
+    @if ($loop->last)
+        <h3>Last city</h3>
+    @endif
 @endforeach
-
-{{-- forelse --}}
-@forelse ($names as $name)
-    <p>{{ $name }}</p>
-@empty
-    <p>Names are empty!</p>
-@endforelse
-
-{{-- while --}}
-@while ($count < 20)
-    <p>Index: {{ $count }}</p>
-    @php
-        $count++;
-    @endphp
-@endwhile
 
 @endsection
